@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRC Capstone Portfolio | AetherFlow Logistics Inc.</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #263349;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header / Hero */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(180deg, #162238 0%, var(--bg) 100%);
+      padding: 64px 0 48px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .subtitle {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 760px;
+      margin-bottom: 24px;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 8px;
+    }
+
+    .hero-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-primary:hover {
+      background: #7dd3fc;
+      text-decoration: none;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-alt);
+      text-decoration: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:last-of-type {
+      border-bottom: none;
+    }
+
+    h2 {
+      font-size: 1.45rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin-bottom: 28px;
+      max-width: 760px;
+    }
+
+    /* Capstone Entity Box */
+    .entity-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+
+    .entity-item h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .entity-item p {
+      font-size: 0.93rem;
+      color: var(--text);
+    }
+
+    /* Deliverables Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-top {
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .project-num {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-complete {
+      background: var(--green-soft);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .status-progress {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+
+    .card-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    /* Framework Matrix */
+    .csf-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+    }
+
+    .csf-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .csf-code {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .csf-name {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 2px 0 6px;
+    }
+
+    .csf-box p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      padding: 36px 0 48px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      text-align: center;
+    }
+
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <span class="eyebrow">Governance, Risk &amp; Compliance Portfolio</span>
+      <h1>Enterprise GRC Capstone: AetherFlow Logistics Inc.</h1>
+      <p class="subtitle">
+        An end-to-end, cross-referenced Governance, Risk, and Compliance portfolio translating technical security telemetry into measurable business resilience using <strong>NIST CSF 2.0</strong>, <strong>NIST SP 800-30</strong>, and <strong>NIST SP 800-53 Rev. 5</strong>.
+      </p>
+      <div class="badges">
+        <span class="badge">NIST CSF 2.0 (All 6 Functions)</span>
+        <span class="badge">CompTIA Security+</span>
+        <span class="badge">Certified CyberDefender Level 1 (CCDL1)</span>
+        <span class="badge">NIST SP 800-30 / 800-53 / 800-61r3</span>
+      </div>
+      <div class="hero-links">
+        <a class="btn btn-primary" href="01-risk-register/risk_register_aetherflow.pdf" target="_blank" rel="noopener">
+          View Project #1: Risk Register (PDF)
+        </a>
+        <a class="btn btn-secondary" href="#deliverables">
+          Explore Full 4-Part Capstone
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Capstone Organization Context -->
+    <section id="context">
+      <h2>Capstone Organization Profile</h2>
+      <p class="section-desc">
+        Rather than isolated exercises, every artifact in this repository models a single realistic mid-sized hybrid enterprise so risks, policies, cloud controls, and incident playbooks trace directly to one another.
+      </p>
+      <div class="entity-card">
+        <div class="entity-item">
+          <h3>Organization</h3>
+          <p><strong>AetherFlow Logistics Inc.</strong> — ~180 employees across corporate offices, regional fulfillment warehouses, and remote teams.</p>
+        </div>
+        <div class="entity-item">
+          <h3>Core Operations</h3>
+          <p>B2B/B2C e-commerce portal integrated with cloud ERP and warehouse management systems (WMS) for real-time order picking and shipping.</p>
+        </div>
+        <div class="entity-item">
+          <h3>Hybrid Environment</h3>
+          <p>Cloud identity provider (SSO/MFA), cloud ERP/WMS integrations, on-prem warehouse scanners/IoT, legacy servers, and external MSP support.</p>
+        </div>
+        <div class="entity-item">
+          <h3>Compliance &amp; Data Scope</h3>
+          <p>Customer PII, order histories, financial records, third-party vendor SLAs, and operational availability targets (RTO/RPO).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Part Capstone Deliverables -->
+    <section id="deliverables">
+      <h2>4-Part Connected Capstone Deliverables</h2>
+      <p class="section-desc">
+        Built sequentially so each deliverable cross-references Risk IDs (<code>RSK-001</code> through <code>RSK-010</code>) and NIST CSF 2.0 Function → Category → Subcategory mappings.
+      </p>
+
+      <div class="grid">
+        <!-- Project 1 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="project-num">Project 01 · Anchor Artifact</span>
+              <span class="status status-complete">Completed</span>
+            </div>
+            <h3>Enterprise Information Security Risk Register</h3>
+            <p>
+              Audit-ready risk register built on <strong>NIST SP 800-30 Rev. 1</strong> featuring 10 prioritized scenarios (<code>RSK-001</code>–<code>RSK-010</code>), existing baseline controls, phased 0–15 day compensating vs. structural remediation plans, verification evidence criteria, and explicit residual risk rationales.
+            </p>
+            <div class="tags">
+              <span class="tag">NIST SP 800-30</span>
+              <span class="tag">CSF 2.0 Subcategories</span>
+              <span class="tag">SP 800-53 Rev. 5</span>
+              <span class="tag">Inherent vs. Residual Risk</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <a href="01-risk-register/risk_register_aetherflow.pdf" target="_blank" rel="noopener">Open Risk Register PDF &rarr;</a>
+            <span style="color: var(--muted); font-size: 0.8rem;">GRC-RR-2026-01</span>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="project-num">Project 02 · Governance</span>
+              <span class="status status-progress">In Progress</span>
+            </div>
+            <h3>Core Security Policies Suite</h3>
+            <p>
+              Three operational governance policies translating technical controls into clear employee and vendor requirements: <strong>Access Control Policy</strong>, <strong>Incident Response Policy</strong>, and <strong>Data Classification &amp; Encryption Policy</strong>—each mapped back to Risk Register IDs.
+            </p>
+            <div class="tags">
+              <span class="tag">Access Control (AC)</span>
+              <span class="tag">Incident Response (IR)</span>
+              <span class="tag">Data Protection (SC/MP)</span>
+              <span class="tag">Audit Traceability</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="color: var(--muted);">Folder: <code>02-policies/</code></span>
+            <span style="color: var(--amber); font-size: 0.8rem;">Next Deliverable</span>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="project-num">Project 03 · Operations &amp; SOC</span>
+              <span class="status status-progress">Planned</span>
+            </div>
+            <h3>Incident Response &amp; Recovery Runbook</h3>
+            <p>
+              Step-by-step operational playbook aligned with <strong>NIST SP 800-61r3</strong> covering credential phishing/MFA fatigue containment, forensic evidence preservation, ERP–WMS backup integrity testing, joint go-live sign-off gates, and Legal/Executive communication chains.
+            </p>
+            <div class="tags">
+              <span class="tag">NIST SP 800-61r3</span>
+              <span class="tag">CCDL1 Triage</span>
+              <span class="tag">Forensic Chain of Custody</span>
+              <span class="tag">Controlled Recovery</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="color: var(--muted);">Folder: <code>03-ir-runbook/</code></span>
+            <span style="color: var(--muted); font-size: 0.8rem;">Upcoming</span>
+          </div>
+        </article>
+
+        <!-- Project 4 -->
+        <article class="card">
+          <div class="card-top">
+            <div class="card-header">
+              <span class="project-num">Project 04 · Cloud Architecture</span>
+              <span class="status status-progress">Planned</span>
+            </div>
+            <h3>Cloud Control Mapping &amp; Shared Responsibility</h3>
+            <p>
+              Annotated hybrid cloud architecture diagram and control matrix mapping <strong>NIST SP 800-53 Rev. 5</strong> families across customer-managed workloads, SaaS ERP/WMS integrations, and cloud provider infrastructure boundaries.
+            </p>
+            <div class="tags">
+              <span class="tag">Shared Responsibility</span>
+              <span class="tag">Architecture Diagram</span>
+              <span class="tag">Network Segmentation</span>
+              <span class="tag">Control Matrix</span>
+            </div>
+          </div>
+          <div class="card-footer">
+            <span style="color: var(--muted);">Folder: <code>04-cloud-control-map/</code></span>
+            <span style="color: var(--muted); font-size: 0.8rem;">Upcoming</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- NIST CSF 2.0 Coverage -->
+    <section id="framework">
+      <h2>NIST CSF 2.0 Six-Function Coverage</h2>
+      <p class="section-desc">
+        Every deliverable maps controls down to the 3-tier CSF 2.0 taxonomy (<strong>Function &rarr; Category &rarr; Subcategory</strong>) to demonstrate complete lifecycle coverage.
+      </p>
+      <div class="csf-grid">
+        <div class="csf-box">
+          <div class="csf-code">GV · GOVERN</div>
+          <div class="csf-name">Govern</div>
+          <p>Risk appetite, measurable tolerances, MSP/vendor SLAs, and recovery sign-off authority.</p>
+        </div>
+        <div class="csf-box">
+          <div class="csf-code">ID · IDENTIFY</div>
+          <div class="csf-name">Identify</div>
+          <p>Critical asset classification, ERP–WMS dependency mapping, and SP 800-30 risk scoring.</p>
+        </div>
+        <div class="csf-box">
+          <div class="csf-code">PR · PROTECT</div>
+          <div class="csf-name">Protect</div>
+          <p>Phishing-resistant MFA, least-privilege IAM, network segmentation, and immutable backups.</p>
+        </div>
+        <div class="csf-box">
+          <div class="csf-code">DE · DETECT</div>
+          <div class="csf-name">Detect</div>
+          <p>Centralized SIEM log correlation across cloud IdP, endpoints, ERP/WMS, and firewalls.</p>
+        </div>
+        <div class="csf-box">
+          <div class="csf-code">RS · RESPOND</div>
+          <div class="csf-name">Respond</div>
+          <p>Containment isolation, forensic preservation, and coordinated stakeholder/legal updates.</p>
+        </div>
+        <div class="csf-box">
+          <div class="csf-code">RC · RECOVER</div>
+          <div class="csf-name">Recover</div>
+          <p>Backup integrity/compatibility validation, phased cutover, and lessons-learned improvements.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>Built as a practical GRC Capstone Portfolio demonstrating NIST CSF 2.0, CompTIA Security+, and CCDL1 competencies.</p>
+      <div class="footer-links">
+        <a href="https://github.com" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn Profile</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
